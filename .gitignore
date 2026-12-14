@@ -1,0 +1,17 @@
+# 运行环境与缓存
+__pycache__/
+*.pyc
+ml/.venv/
+*.pkl
+
+# Excel 临时锁文件
+~$*.xlsx
+~$*.xlsm
+~$*.xls
+
+# 临时探针
+*.tmp
+_probe_*.py
+
+# 快照层：清单与哈希记在 logs/operations.jsonl，不进版本库
+backups/

@@ -1,0 +1,131 @@
+{
+  "target_default": "ref_price_norm",
+  "targets": [
+    "ref_price",
+    "ref_price_norm",
+    "quote_price",
+    "quote_price_norm",
+    "material_cost",
+    "material_cost_norm",
+    "total_cost",
+    "total_cost_norm"
+  ],
+  "group_col": "voltage_class",
+  "ref_date": "2025-10-01",
+  "n_rows": 404,
+  "n_valid": 392,
+  "tiers": {
+    "quote": {
+      "numeric": [
+        "capacity_kva",
+        "log_capacity",
+        "hv_kv",
+        "lv_kv",
+        "log_hv_kv",
+        "log_lv_kv",
+        "hv_lv_ratio",
+        "voltage_class",
+        "impedance_pct",
+        "log_impedance",
+        "tap_range_pct",
+        "has_tap_changer",
+        "load_loss_kw_guar",
+        "no_load_loss_kw_guar",
+        "no_load_current_pct_guar",
+        "noise_db",
+        "total_loss_kw",
+        "loss_per_kva",
+        "load_loss_index",
+        "no_load_loss_index",
+        "hv_li_kv",
+        "hv_ac_kv",
+        "lv_li_kv",
+        "neutral_kv",
+        "freq_hz",
+        "phases",
+        "has_fans",
+        "hv_neutral_out"
+      ],
+      "categorical": [
+        "hv_connection",
+        "lv_connection",
+        "cooling"
+      ]
+    },
+    "design": {
+      "numeric": [
+        "core_lam_mm",
+        "core_stack_factor",
+        "flux_density_set_t",
+        "flux_density_t",
+        "specific_loss_w_kg",
+        "core_diam_mm",
+        "core_area_cm2",
+        "yoke_area_cm2",
+        "window_h_mm",
+        "center_dist_mm",
+        "hv_turns",
+        "lv_turns",
+        "hv_current_density",
+        "lv_current_density",
+        "load_loss_kw_design",
+        "no_load_loss_kw_design",
+        "no_load_current_pct_design",
+        "impedance_pct_design",
+        "radiator_sets",
+        "radiator_center_mm",
+        "radiator_len_mm",
+        "radiator_fins",
+        "radiator_pitch_mm",
+        "tank_l_mm",
+        "tank_w_mm",
+        "tank_h_mm",
+        "tank_vol_l"
+      ],
+      "categorical": [
+        "core_grade",
+        "hv_conductor",
+        "lv_conductor",
+        "hv_winding_type",
+        "lv_winding_type"
+      ]
+    },
+    "qty_targets": [
+      "core_kg",
+      "cu_kg",
+      "cu_ctc_kg",
+      "active_part_kg",
+      "magnetic_shield_kg",
+      "upper_tank_kg",
+      "lower_tank_kg",
+      "tank_total_kg",
+      "radiator_kg",
+      "conservator_kg",
+      "bushing_kg",
+      "other_acc_kg",
+      "tank_acc_kg",
+      "tank_oil_kg",
+      "radiator_oil_kg",
+      "conservator_oil_kg",
+      "oil_kg",
+      "total_kg"
+    ],
+    "diagnostic": [
+      "price_per_kva",
+      "markup_ratio",
+      "unmapped_cost_share",
+      "price_inflation",
+      "cost_year"
+    ]
+  },
+  "price_index_cols": [
+    "idx_bar",
+    "idx_core",
+    "idx_cu_comb",
+    "idx_cu_ctc",
+    "idx_insul",
+    "idx_leads",
+    "idx_oil",
+    "idx_plate"
+  ]
+}
