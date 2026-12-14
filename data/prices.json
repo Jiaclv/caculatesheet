@@ -1,0 +1,79 @@
+[
+ {
+  "material": "硅钢片",
+  "unit": "t",
+  "price_wan": 1.2,
+  "source": "BOM 2026-12（宝武钢）",
+  "note": "工厂 COST 表 2010 年为 1.6"
+ },
+ {
+  "material": "纸包扁线",
+  "unit": "t",
+  "price_wan": 8.2,
+  "source": "BOM 2026-12（扁铜线）",
+  "note": "COST 2010 为 4.2"
+ },
+ {
+  "material": "换位导线",
+  "unit": "t",
+  "price_wan": 6.05,
+  "source": "估算表参考价（Sheet1 近期比价）",
+  "note": "无 BOM 价；COST 2010 为 4.7"
+ },
+ {
+  "material": "组合导线",
+  "unit": "t",
+  "price_wan": 5.2,
+  "source": "估算表参考价（Sheet1 近期比价）",
+  "note": "COST 2010 为 4.2"
+ },
+ {
+  "material": "引线铜",
+  "unit": "t",
+  "price_wan": 5.2,
+  "source": "估算表参考价（Sheet1 近期比价）",
+  "note": "COST 2010 为 4.2"
+ },
+ {
+  "material": "铜排",
+  "unit": "t",
+  "price_wan": 5.2,
+  "source": "估算表参考价（Sheet1 近期比价）",
+  "note": "COST 2010 为 4.2"
+ },
+ {
+  "material": "绝缘纸板",
+  "unit": "t",
+  "price_wan": 2.0,
+  "source": "BOM 2026-12（邵阳电工）",
+  "note": "COST「绝缘件」为 2.7"
+ },
+ {
+  "material": "绝缘成型件",
+  "unit": "套",
+  "price_wan": 2.5,
+  "source": "BOM 2026-12",
+  "note": "按套计，不按吨"
+ },
+ {
+  "material": "变压器油",
+  "unit": "t",
+  "price_wan": 0.9,
+  "source": "BOM 2026-12（中石化）",
+  "note": "COST 2010 为 1.0"
+ },
+ {
+  "material": "钢材",
+  "unit": "t",
+  "price_wan": 1.2,
+  "source": "BOM 2026-12（宝钢）",
+  "note": "COST「钢板」2010 为 0.5"
+ },
+ {
+  "material": "散热器",
+  "unit": "t",
+  "price_wan": 1.0,
+  "source": "COST 2010（散热器按吨计价）",
+  "note": "BOM 2026 散热器按组 0.5 万/组，型号未给"
+ }
+]

@@ -1,0 +1,57 @@
+[
+ {
+  "spec": "630X1400",
+  "weight_kg": 170,
+  "oil_kg": 140
+ },
+ {
+  "spec": "630X1600",
+  "weight_kg": 200,
+  "oil_kg": 160
+ },
+ {
+  "spec": "630X1900",
+  "weight_kg": 230,
+  "oil_kg": 190
+ },
+ {
+  "spec": "800X1700",
+  "weight_kg": 260,
+  "oil_kg": 270
+ },
+ {
+  "spec": "800X2800",
+  "weight_kg": 430,
+  "oil_kg": 450
+ },
+ {
+  "spec": "800X3500",
+  "weight_kg": 540,
+  "oil_kg": 560
+ },
+ {
+  "spec": "900X3150",
+  "weight_kg": 550,
+  "oil_kg": 650
+ },
+ {
+  "spec": "900X3500",
+  "weight_kg": 600,
+  "oil_kg": 700
+ },
+ {
+  "spec": "1100X3000",
+  "weight_kg": 650,
+  "oil_kg": 900
+ },
+ {
+  "spec": "1100X3500",
+  "weight_kg": 750,
+  "oil_kg": 1050
+ },
+ {
+  "spec": "1200X4000",
+  "weight_kg": 2600,
+  "oil_kg": 1847
+ }
+]

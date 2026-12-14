@@ -10,7 +10,7 @@ from openpyxl.worksheet.properties import PageSetupProperties
 from base import NEUTRAL_600, align_number, setup_sheet, style_data_row, style_header_row
 
 from .sheet_builder import INPUT_FONT, NOTE_FONT
-from .spec import CATALOG, CONSERVATORS, PRICES
+from .data import CATALOG, CONSERVATORS, PRICES
 
 S_CORE, S_LOSS, S_RAD, S_CONS, S_CAT, S_PRICE = "铁心数据表", "硅钢片损耗表", "散热器表", "储油柜规格", "组件库", "价格表"
 

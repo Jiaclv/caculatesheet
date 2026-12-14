@@ -8,7 +8,7 @@ evaluate(t, T, u) ：t 是模板声明，T 是 catalog.read_tables 的查表数�
 """
 import math
 
-from .spec import CATALOG, PRICES
+from .data import CATALOG, PRICES
 
 MAT_LOSS = {"fe": 0.05, "cuH": 0.02, "cuL": 0.02, "cuT": 0.02, "leads": 0.02, "bar": 0.02, "ins": 0.25,
             "oil": 0.10, "steel": 0.05}

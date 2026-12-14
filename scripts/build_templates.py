@@ -28,7 +28,7 @@ from openpyxl.styles import Alignment, Font  # noqa: E402
 from openpyxl.utils import get_column_letter  # noqa: E402
 from openpyxl.worksheet.properties import PageSetupProperties  # noqa: E402
 
-from tpl import blocks, catalog, spec  # noqa: E402
+from tpl import blocks, catalog, data  # noqa: E402
 from tpl.sheet_builder import disp_w  # noqa: E402
 
 REF_PATH, OUT_PATH = sys.argv[1], sys.argv[2]
@@ -121,7 +121,7 @@ def write_guide(wb):
          "4) 「数据状态」显示 缺重 / 缺价 / 缺重价 = 没有真值；七区「待补数据合计」> 0 时结果不完整，不能直接用于报价。")
     line("C. 结构大改 —— 例：3柱改 5柱、加独立调压线圈", 21)
     line("冷却方式（ONAN ↔ ONAN/ONAF）、调压方式（有载 ↔ 无励磁）、接法在「一、基本参数」里切换即可，数量和油箱长会跟着变。"
-         "铁心柱数、有无独立调压线圈、油箱是否分节写死在模板里：在 scripts/tpl/spec.py 照现有声明加一条 Template，"
+         "铁心柱数、有无独立调压线圈、油箱是否分节写死在模板里：在 data/templates.json 照现有声明加一条模板，"
          "重跑 scripts/build_templates.py，工作簿里多一张模板页。不要在页面里硬插行去凑另一种结构。")
 
     head("四、颜色约定")
@@ -162,7 +162,7 @@ def write_checks(wb, maps):
     style_header_row(ws, hr, 2, 9)
     r = hr + 1
     judge_all = []
-    for t in spec.TEMPLATES:
+    for t in data.TEMPLATES:
         row_of, cells = maps[t.tid]
         ws.merge_cells(start_row=r, start_column=2, end_row=r, end_column=9)
         c = ws.cell(row=r, column=2, value=f"{t.sheet}　{t.title}　——　{t.status}")
@@ -219,14 +219,14 @@ def main():
     write_guide(wb)
     R = catalog.write_data_sheets(wb, T)
     maps = {}
-    for i, t in enumerate(spec.TEMPLATES):             # 页序：使用说明 | 三张模板 | 校核记录 | 数据页
+    for i, t in enumerate(data.TEMPLATES):             # 页序：使用说明 | 三张模板 | 校核记录 | 数据页
         ws = wb.create_sheet(t.sheet, 1 + i)
         blocks.setup(ws, t)
         s = blocks.build(ws, t, R)
         maps[t.tid] = (s.row_of, s.cells)
         _page(ws, 14, s.row)
     status = write_checks(wb, maps)
-    wb._sheets.insert(1 + len(spec.TEMPLATES), wb._sheets.pop(wb.sheetnames.index(S_CHECK)))
+    wb._sheets.insert(1 + len(data.TEMPLATES), wb._sheets.pop(wb.sheetnames.index(S_CHECK)))
     wb.active = 1
     wb.save(OUT_PATH)
     print("saved", OUT_PATH)
@@ -246,7 +246,7 @@ def main():
     # 回放锚点：读重算后的值
     wbv = load_workbook(OUT_PATH, data_only=True)
     ok = True
-    for t in spec.TEMPLATES:
+    for t in data.TEMPLATES:
         row_of, cells = maps[t.tid]
         ws = wbv[t.sheet]
         fails = []

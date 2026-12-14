@@ -24,11 +24,11 @@ XLSX_PY = os.path.join(XLSX_SKILL_DIR, "xlsx.py")
 
 from openpyxl import Workbook  # noqa: E402
 
-from tpl import blocks, catalog, model, spec  # noqa: E402
+from tpl import blocks, catalog, model, data  # noqa: E402
 
 SRC, REF = sys.argv[1], sys.argv[2]
 T = catalog.read_tables(REF)
-T35 = spec.T35
+T35 = data.by_id("T35")
 S_PRICE, S_CAT, S_CHECK = "价格表", "组件库", "校核记录"
 EXACT = {"D", "Hw", "M0", "M0b", "R1", "R2", "R3", "R4", "R_out", "N_H", "N_L", "N_T", "nrad"}
 
@@ -39,7 +39,7 @@ def build_maps():
     wb.remove(wb.active)
     R = catalog.write_data_sheets(wb, T)
     out = {}
-    for t in spec.TEMPLATES:
+    for t in data.TEMPLATES:
         ws = wb.create_sheet(t.sheet)
         blocks.setup(ws, t)
         out[t.tid] = blocks.build(ws, t, R)
@@ -119,7 +119,7 @@ def run_case(name, us):
     """us: {tid: u}，u 是 model.evaluate 的覆盖值。共用数据页的补丁三张模板都会给，按单元格去重。"""
     wb = openpyxl.load_workbook(SRC)
     edits = {}
-    for t in spec.TEMPLATES:
+    for t in data.TEMPLATES:
         for sheet, coord, val in patches_for(t, MAPS[t.tid], us.get(t.tid, {})):
             edits[(sheet, coord)] = val
     for (sheet, coord), val in edits.items():
@@ -133,7 +133,7 @@ def run_case(name, us):
     errs = errors_in(wbv)
     total, alldiff, summary = 0, [], []
     ok = js.get("status") == "success" and not js.get("total_errors") and not errs
-    for t in spec.TEMPLATES:
+    for t in data.TEMPLATES:
         v = model.evaluate(t, T, us.get(t.tid))
         n, bad = compare(t, wbv[t.sheet], v)
         total += n
@@ -154,7 +154,7 @@ def anchor_replay():
     """锚点真值回放：直接读交付文件里已重算的值。"""
     wbv = openpyxl.load_workbook(SRC, data_only=True)
     ok = True
-    for t in spec.TEMPLATES:
+    for t in data.TEMPLATES:
         fails = []
         for name, truth, src, key, fmt in t.anchor:
             got = wbv[t.sheet][CELLS[t.tid][key]].value
@@ -173,7 +173,7 @@ def anchor_replay():
 
 def cost_2010():
     """35kV COST 表 2010 年价格回放：价格表换成 COST 当时的价，材料成本应回到 COST!J31。"""
-    u = {"price:" + k: val for k, val in spec.COST_2010_PRICE.items()}
+    u = {"price:" + k: val for k, val in data.COST_2010_PRICE.items()}
     wb = openpyxl.load_workbook(SRC)
     for sheet, coord, val in patches_for(T35, MAPS["T35"], u):
         wb[sheet][coord] = val
@@ -187,9 +187,9 @@ def cost_2010():
     got = ws[CELLS["T35"]["cost_total"]].value
     exp = model.evaluate(T35, T, u)
     n, bad = compare(T35, ws, exp)
-    dev = got / spec.COST_2010_TOTAL - 1
+    dev = got / data.COST_2010_TOTAL - 1
     ok = abs(dev) <= 0.01 and not bad
-    print(f"[{'PASS' if ok else 'FAIL'}] COST 2010 回放（模板-35kV）: 材料成本 {got:.4f} 万 vs COST!J31 {spec.COST_2010_TOTAL} "
+    print(f"[{'PASS' if ok else 'FAIL'}] COST 2010 回放（模板-35kV）: 材料成本 {got:.4f} 万 vs COST!J31 {data.COST_2010_TOTAL} "
           f"({dev:+.2%}); 纯 Python {exp['cost_total']:.4f}; 不一致 {bad[:4]}")
     return ok
 

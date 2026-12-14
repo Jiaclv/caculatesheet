@@ -1,0 +1,28 @@
+{
+ "common": {
+  "rho_fe": 7.65,
+  "rho_cu": 8.9,
+  "c_pk": 2.356,
+  "k_active": 1.15,
+  "disp_fe": 7.4,
+  "disp_cu": 3.4,
+  "ux_c": 24.8,
+  "k_exp_build": 0.2,
+  "k_exp_clear": 0.5,
+  "q_tank_exp": 0.25,
+  "k_exp_leads": 0.75,
+  "I_2bush": 2000,
+  "fan_per_rad": 2,
+  "k_step": 0.93,
+  "k_corner_small": 0.48,
+  "k_wall": 0.85,
+  "k_top": 0.75,
+  "k_plate": 2.0,
+  "oil_riser": 0,
+  "oil_body": 0,
+  "oil_misc": 0,
+  "bush_in_tank": 1,
+  "k_et": 4.44,
+  "k_ux": 1.0
+ }
+}

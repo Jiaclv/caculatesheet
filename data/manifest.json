@@ -1,0 +1,23 @@
+{
+ "schema_version": 1,
+ "layer": "calc-data",
+ "created": "2026-12-14T15:16:44+08:00",
+ "source": {
+  "type": "migration",
+  "from": "scripts/tpl/spec.py",
+  "commit": "67acd510c5bcd15708f7da236b69db4fab6a13ed",
+  "rule": "模板 params = 共用系数里没有的键，或与共用系数取值不同的键；加载时按 {**common, **params} 合并"
+ },
+ "files": {
+  "coefficients.json": "共用系数包",
+  "templates.json": "模板版本：结构、状态、参数、默认覆盖、部件配置、锚点真值；basic_keys 是基本参数区的顺序",
+  "components.json": "部件库",
+  "prices.json": "材料价格表",
+  "conservators.json": "储油柜规格",
+  "regression.json": "回归用例数据"
+ },
+ "not_migrated": [
+  "铁心数据表、硅钢片损耗表、散热器表：仍从 reference/30074H-10M-改型.xlsm 读取",
+  "参数的中文名、单位、类型、来源与验证状态：仍在 blocks.py 的行定义里"
+ ]
+}

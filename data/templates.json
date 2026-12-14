@@ -1,0 +1,1431 @@
+{
+ "basic_keys": [
+  "proj",
+  "S",
+  "UH",
+  "connH",
+  "UL",
+  "connL",
+  "tap_mode",
+  "tap_rng",
+  "uk",
+  "cooling",
+  "freq",
+  "p0_g",
+  "pk_g"
+ ],
+ "templates": [
+  {
+   "tid": "T35",
+   "cls": 35,
+   "core": "3柱",
+   "tap": "inwind",
+   "title": "35kV 级 · 三相双绕组 · 3柱铁心 · 线段内调压",
+   "status": "已按 SZ20-10000/35（JSD 电磁计算单 + COST 表）标定",
+   "status_note": "锚点机 30074H-10M：D=430，窗高 780，M0=785，油箱 3100×1000×1725，ONAN，有载调压 ±3×2.5%。",
+   "area_mode": "auto",
+   "temp": false,
+   "oil_round": 50,
+   "oil_ceil": true,
+   "params": {
+    "oil_misc": 150,
+    "k_ux": 1.01,
+    "proj": "SZ20-10000/35",
+    "S": 10000,
+    "UH": 35,
+    "connH": "YN",
+    "UL": 10.5,
+    "connL": "d",
+    "tap_mode": "有载",
+    "tap_rng": 7.5,
+    "uk": 7.5,
+    "cooling": "ONAN",
+    "freq": 50,
+    "p0_g": 6.0,
+    "pk_g": 43.2,
+    "Kd": 43.0,
+    "grade": "B23R080",
+    "Bm": 1.736,
+    "kstack": 0.97,
+    "h_w": 350,
+    "fe_extra": 0,
+    "c_in": 12,
+    "a_LV": 61.5,
+    "duct": 16,
+    "a_HV": 66,
+    "gap_ph": 44,
+    "c_hw": 0.8655,
+    "S_ref": 10000,
+    "w_H": "连续式",
+    "c_H": "纸包扁线",
+    "J_H": 2.31,
+    "kp_H": 1.03,
+    "k_tap_in": 0,
+    "w_L": "单螺旋",
+    "c_L": "换位导线",
+    "J_L": 2.75,
+    "kp_L": 1.133,
+    "L_e1": 340,
+    "L_oltc": 720,
+    "L_e2": 470,
+    "c_W": 259,
+    "c_bot": 45,
+    "c_top": 60,
+    "h_y": 205,
+    "k_vol": 0.8895,
+    "fill_oil": 0.9,
+    "q_tank": 143,
+    "r_up": 0.639,
+    "shield": 200,
+    "leads_t": 0.2,
+    "bar_t": 0.2,
+    "bushing_w": 180,
+    "misc_w": 150,
+    "k_conserv": 0.08,
+    "conserv_factor": 1.4,
+    "conserv_kit": 2.31,
+    "k_joint": 1.09,
+    "k_lead": 0.018,
+    "k_eddy": 0.04,
+    "k_stray": 0.022,
+    "k_temp": 1.032,
+    "q_s": 382,
+    "rad_pick": "PC-1400-19片",
+    "k_ins": 0.3259452411994785,
+    "ins_loss_fixed": 0.58,
+    "extra_w": 180
+   },
+   "warn": [
+    "k_conserv",
+    "k_exp_build",
+    "k_exp_clear",
+    "k_exp_leads",
+    "k_tap_in",
+    "q_tank_exp"
+   ],
+   "over": {
+    "Ac": 1327.49,
+    "corner": 828.86
+   },
+   "comps": [
+    {
+     "k": "oltc",
+     "cat": "有载分接开关",
+     "model": "350Y-40.5/B-10071",
+     "qty": "oltc",
+     "unit": "套",
+     "note": "有载调压时 1 套"
+    },
+    {
+     "k": "detc",
+     "cat": "无励磁分接开关",
+     "model": "WSL-1250/35(三相)",
+     "qty": "detc",
+     "unit": "只",
+     "note": "无励磁调压时 1 只"
+    },
+    {
+     "k": "bHV",
+     "cat": "高压套管",
+     "model": "BRDLW-126/630",
+     "qty": 3,
+     "unit": "只",
+     "note": "COST：110kV 套管行"
+    },
+    {
+     "k": "bN",
+     "cat": "中性点套管",
+     "model": "BRDLW-72.5/630",
+     "qty": "yn",
+     "unit": "只",
+     "note": "高压为 YN 时引出 1 只"
+    },
+    {
+     "k": "bLV",
+     "cat": "低压套管",
+     "model": "BD-24/4000",
+     "qty": "lv_bush",
+     "unit": "只",
+     "note": "低压线电流超过 2000 A 时每相 2 只"
+    },
+    {
+     "k": "cons",
+     "cat": "储油柜",
+     "model": "φ800X1700",
+     "qty": 1,
+     "unit": "套",
+     "src": "cons",
+     "note": "按 JSD 储油柜油重 380 / 自重成套 600 选定；COST 行写的是 φ900×3150"
+    },
+    {
+     "k": "rad",
+     "cat": "散热器",
+     "model": "PC-1400-19片",
+     "qty": "nrad",
+     "unit": "组",
+     "src": "rad",
+     "note": "组数由「四、校核区」热平衡给出；单价按吨计（价格表「散热器」）"
+    },
+    {
+     "k": "valves",
+     "cat": "阀门",
+     "model": "蝶阀（每组散热器 2 只）",
+     "qty": "valves2",
+     "unit": "只",
+     "note": "COST：蝶阀、阀门 = 散热器组数 × 2"
+    },
+    {
+     "k": "fan",
+     "cat": "风扇",
+     "model": "DBF-8Q10",
+     "qty": "fan",
+     "unit": "只",
+     "note": "非 ONAN 时每组散热器 2 只"
+    },
+    {
+     "k": "fbox",
+     "cat": "风冷控制箱",
+     "model": "风冷控制箱（通用）",
+     "qty": "fbox",
+     "unit": "套",
+     "note": "非 ONAN 时 1 套"
+    },
+    {
+     "k": "tbox",
+     "cat": "本体端子箱",
+     "model": "本体端子箱（通用）",
+     "qty": 1,
+     "unit": "套",
+     "note": ""
+    },
+    {
+     "k": "ct1",
+     "cat": "互感器",
+     "model": "LRB-110",
+     "qty": 9,
+     "unit": "只",
+     "note": "COST：互感器行"
+    },
+    {
+     "k": "ct2",
+     "cat": "互感器",
+     "model": "LRB-60",
+     "qty": 1,
+     "unit": "只",
+     "note": "COST：互感器行"
+    },
+    {
+     "k": "gas",
+     "cat": "气体继电器",
+     "model": "QJ2-80G",
+     "qty": 1,
+     "unit": "只",
+     "note": ""
+    },
+    {
+     "k": "prv",
+     "cat": "压力释放阀",
+     "model": "YSF1-55/130KJ",
+     "qty": "prv",
+     "unit": "只",
+     "note": "容量 ≥ 31500kVA 取 2 只"
+    },
+    {
+     "k": "thermo",
+     "cat": "油面温控器",
+     "model": "温度计（COST 通用）",
+     "qty": 2,
+     "unit": "套",
+     "note": "COST：温度计 2 套"
+    },
+    {
+     "k": "gasket",
+     "cat": "密封件",
+     "model": "胶垫（COST 通用）",
+     "qty": 1,
+     "unit": "套",
+     "note": "COST：胶垫"
+    }
+   ],
+   "anchor": [
+    {
+     "name": "铁心直径 D (mm)",
+     "truth": 430,
+     "source": "JSD!V24",
+     "key": "D",
+     "fmt": "0"
+    },
+    {
+     "name": "心柱净截面 Ac (cm²)",
+     "truth": 1327.49,
+     "source": "JSD!Q27",
+     "key": "Ac",
+     "fmt": "1"
+    },
+    {
+     "name": "窗高 Hw (mm)",
+     "truth": 780,
+     "source": "JSD!AH25",
+     "key": "Hw",
+     "fmt": "0"
+    },
+    {
+     "name": "铁轭中心距 M0 (mm)",
+     "truth": 785,
+     "source": "JSD!AM25",
+     "key": "M0",
+     "fmt": "0"
+    },
+    {
+     "name": "主空道平均半径 (mm)",
+     "truth": 296.5,
+     "source": "JSD!EF26",
+     "key": "r_duct",
+     "fmt": "1"
+    },
+    {
+     "name": "匝电压 et (V)",
+     "truth": 51.2195,
+     "source": "JSD!DD7",
+     "key": "et",
+     "fmt": "3"
+    },
+    {
+     "name": "高压匝数",
+     "truth": 395,
+     "source": "JSD!BI11",
+     "key": "N_H",
+     "fmt": "0"
+    },
+    {
+     "name": "低压匝数",
+     "truth": 205,
+     "source": "JSD!DL11",
+     "key": "N_L",
+     "fmt": "0"
+    },
+    {
+     "name": "高压平均匝长 (m)",
+     "truth": 2.121,
+     "source": "JSD!BK22",
+     "key": "L_H",
+     "fmt": "3"
+    },
+    {
+     "name": "低压平均匝长 (m)",
+     "truth": 1.619,
+     "source": "JSD!DK22",
+     "key": "L_L",
+     "fmt": "3"
+    },
+    {
+     "name": "铁心重 (kg)",
+     "truth": 6399,
+     "source": "JSD!K19",
+     "key": "W_core",
+     "fmt": "0"
+    },
+    {
+     "name": "高压绕组铜重 (kg)",
+     "truth": 1645,
+     "source": "JSD!BM26",
+     "key": "W_H",
+     "fmt": "0"
+    },
+    {
+     "name": "低压绕组铜重 (kg)",
+     "truth": 1160,
+     "source": "JSD!DM26+CX26",
+     "key": "W_L",
+     "fmt": "0"
+    },
+    {
+     "name": "铜导线重 (kg)",
+     "truth": 2805,
+     "source": "JSD!K20",
+     "key": "W_cu",
+     "fmt": "0"
+    },
+    {
+     "name": "器身重 (kg)",
+     "truth": 10600,
+     "source": "JSD!K22",
+     "key": "W_active",
+     "fmt": "0"
+    },
+    {
+     "name": "油箱长 L (mm)",
+     "truth": 3100,
+     "source": "JSD!FG27",
+     "key": "tL",
+     "fmt": "0"
+    },
+    {
+     "name": "油箱宽 (mm)",
+     "truth": 1000,
+     "source": "JSD!EY28",
+     "key": "tW",
+     "fmt": "0"
+    },
+    {
+     "name": "油箱高 (mm)",
+     "truth": 1725,
+     "source": "JSD!FD29",
+     "key": "tH",
+     "fmt": "0"
+    },
+    {
+     "name": "箱内体积 (L)",
+     "truth": 4756.9,
+     "source": "JSD!AK44",
+     "key": "V",
+     "fmt": "1"
+    },
+    {
+     "name": "空箱装油 (kg)",
+     "truth": 4281,
+     "source": "JSD!U45",
+     "key": "V_oil",
+     "fmt": "0"
+    },
+    {
+     "name": "空载损耗 P0 (W)",
+     "truth": 5780,
+     "source": "JSD!AL32",
+     "key": "P0",
+     "fmt": "0"
+    },
+    {
+     "name": "负载损耗 Pk (W)",
+     "truth": 42390,
+     "source": "JSD!EH15",
+     "key": "Pk",
+     "fmt": "0"
+    },
+    {
+     "name": "散热器组数",
+     "truth": 8,
+     "source": "JSD!EC45",
+     "key": "nrad",
+     "fmt": "0"
+    },
+    {
+     "name": "散热器重 (kg)",
+     "truth": 2040,
+     "source": "JSD!K41",
+     "key": "W_rad",
+     "fmt": "0"
+    },
+    {
+     "name": "箱内油重 (kg)",
+     "truth": 2591,
+     "source": "JSD!U47",
+     "key": "oil_tank",
+     "fmt": "0"
+    },
+    {
+     "name": "储油柜油重 (kg)",
+     "truth": 380,
+     "source": "JSD!U53",
+     "key": "oil_cons",
+     "fmt": "0"
+    },
+    {
+     "name": "储油柜重 (kg)",
+     "truth": 600,
+     "source": "JSD!K43",
+     "key": "W_cons",
+     "fmt": "0"
+    },
+    {
+     "name": "总油重 (kg)",
+     "truth": 3800,
+     "source": "JSD!U55",
+     "key": "W_oil",
+     "fmt": "0"
+    },
+    {
+     "name": "上节油箱重 (kg)",
+     "truth": 1860,
+     "source": "JSD!K32",
+     "key": "Wtank_up",
+     "fmt": "0"
+    },
+    {
+     "name": "下节油箱重 (kg)",
+     "truth": 1050,
+     "source": "JSD!K38",
+     "key": "Wtank_lo",
+     "fmt": "0"
+    },
+    {
+     "name": "油箱重 (kg)",
+     "truth": 2910,
+     "source": "JSD!K32+K38",
+     "key": "Wtank",
+     "fmt": "0"
+    },
+    {
+     "name": "油箱及附件重 (kg)",
+     "truth": 6110,
+     "source": "JSD!K58",
+     "key": "W_tankass",
+     "fmt": "0"
+    },
+    {
+     "name": "钢板采购量 (t)",
+     "truth": 5.36,
+     "source": "COST!E11",
+     "key": "m_steel",
+     "fmt": "2"
+    },
+    {
+     "name": "绝缘件 (t)",
+     "truth": 3.0,
+     "source": "COST!E12",
+     "key": "m_ins",
+     "fmt": "2"
+    },
+    {
+     "name": "总重 (kg)",
+     "truth": 20690,
+     "source": "JSD!K59",
+     "key": "W_total",
+     "fmt": "0"
+    },
+    {
+     "name": "短路阻抗 UX (%)",
+     "truth": 7.65,
+     "source": "JSD!EH19",
+     "key": "UX",
+     "fmt": "2"
+    }
+   ]
+  },
+  {
+   "tid": "T110",
+   "cls": 110,
+   "core": "3柱",
+   "tap": "inwind",
+   "title": "110kV 级 · 三相双绕组 · 3柱铁心 · 线段内调压",
+   "status": "仅按 SF11-32000/115 的 BOM 总量标定，未经计算单逐项校核",
+   "status_note": "锚点只有 BOM 截图：硅钢片 17.95t、扁铜线 5.04t、油 10.5t、钢材 8.69t、总重 49.9t、散热器 6 组（BOM 数量按净用量对标）。橙色项是按这些总量和表头 P0/Pk 反推或从 35kV 外推的，没有逐项真值；拿到 110kV 计算单后必须重标。组部件重量 BOM 未给，总重靠「其它附件重」凑齐。",
+   "area_mode": "auto",
+   "temp": false,
+   "oil_round": 0,
+   "oil_ceil": false,
+   "params": {
+    "proj": "SF11-32000/115-10.5",
+    "S": 32000,
+    "UH": 115,
+    "connH": "YN",
+    "UL": 10.5,
+    "connL": "d",
+    "tap_mode": "无励磁",
+    "tap_rng": 5,
+    "uk": 10.5,
+    "cooling": "ONAN/ONAF",
+    "freq": 50,
+    "p0_g": 24.9,
+    "pk_g": 124.5,
+    "Kd": 44.86,
+    "grade": "30Q140",
+    "Bm": 1.671,
+    "kstack": 0.97,
+    "h_w": 664,
+    "fe_extra": 0,
+    "c_in": 20,
+    "a_LV": 62,
+    "duct": 42,
+    "a_HV": 70,
+    "gap_ph": 44,
+    "c_hw": 0.87,
+    "S_ref": 32000,
+    "w_H": "连续式",
+    "c_H": "纸包扁线",
+    "J_H": 3.072,
+    "kp_H": 1.03,
+    "k_tap_in": 0,
+    "w_L": "双螺旋",
+    "c_L": "纸包扁线",
+    "J_L": 3.072,
+    "kp_L": 1.03,
+    "L_e1": 950,
+    "L_oltc": 0,
+    "L_e2": 888,
+    "c_W": 438,
+    "c_bot": 260,
+    "c_top": 200,
+    "h_y": 220,
+    "k_vol": 0.8895,
+    "fill_oil": 0.9,
+    "q_tank": 107.1,
+    "r_up": 0.5,
+    "shield": 0,
+    "leads_t": 0.5,
+    "bar_t": 0.5,
+    "bushing_w": 700,
+    "misc_w": 3756,
+    "k_conserv": 0.08,
+    "conserv_factor": 1.4,
+    "conserv_kit": 1.3,
+    "k_joint": 1.1,
+    "k_lead": 0.018,
+    "k_eddy": 0.04,
+    "k_stray": 0.022,
+    "k_temp": 1.032,
+    "q_s": 550,
+    "rad_pick": "PC-2400-28片",
+    "k_ins": 0.026,
+    "ins_loss_fixed": null,
+    "extra_w": 0,
+    "insf_qty": 0.12
+   },
+   "warn": [
+    "Bm",
+    "J_H",
+    "J_L",
+    "Kd",
+    "L_e1",
+    "L_e2",
+    "UX",
+    "a_HV",
+    "a_LV",
+    "bar_t",
+    "bushing_w",
+    "c_W",
+    "c_bot",
+    "c_hw",
+    "c_in",
+    "c_top",
+    "conserv_kit",
+    "duct",
+    "fill_oil",
+    "gap_ph",
+    "grade",
+    "h_w",
+    "h_y",
+    "k_conserv",
+    "k_eddy",
+    "k_exp_build",
+    "k_exp_clear",
+    "k_exp_leads",
+    "k_ins",
+    "k_joint",
+    "k_lead",
+    "k_plate",
+    "k_stray",
+    "k_tap_in",
+    "k_temp",
+    "k_vol",
+    "kp_H",
+    "kp_L",
+    "leads_t",
+    "misc_w",
+    "q_s",
+    "q_tank",
+    "q_tank_exp",
+    "r_up"
+   ],
+   "over": {
+    "UX": 10.5
+   },
+   "comps": [
+    {
+     "k": "detc",
+     "cat": "无励磁分接开关",
+     "model": "MSG",
+     "qty": "detc",
+     "unit": "台",
+     "note": "BOM 1.32 浙江腾龙"
+    },
+    {
+     "k": "bHV",
+     "cat": "高压套管",
+     "model": "BRDLW-126/630-4",
+     "qty": 3,
+     "unit": "支",
+     "note": "BOM 1.1"
+    },
+    {
+     "k": "bN",
+     "cat": "中性点套管",
+     "model": "BRDLW-126/630-4",
+     "qty": "yn",
+     "unit": "支",
+     "note": "BOM 1.3"
+    },
+    {
+     "k": "bLV",
+     "cat": "低压套管",
+     "model": "BFWC-24/2000-4",
+     "qty": "lv_bush",
+     "unit": "支",
+     "note": "BOM 1.2"
+    },
+    {
+     "k": "cons",
+     "cat": "储油柜",
+     "model": "φ900X3150",
+     "qty": 1,
+     "unit": "套",
+     "src": "cons",
+     "note": "BOM 1.4 储油柜(胶囊式)；规格未给，暂按 φ900×3150 配重量"
+    },
+    {
+     "k": "oilgauge",
+     "cat": "油位计",
+     "model": "YZF3-250",
+     "qty": 1,
+     "unit": "台",
+     "note": "BOM 1.5"
+    },
+    {
+     "k": "gas",
+     "cat": "气体继电器",
+     "model": "QJ4-50",
+     "qty": 1,
+     "unit": "套",
+     "note": "BOM 1.6"
+    },
+    {
+     "k": "breather",
+     "cat": "吸湿器",
+     "model": "XS2-1.0",
+     "qty": 1,
+     "unit": "台",
+     "note": "BOM 1.7"
+    },
+    {
+     "k": "prv",
+     "cat": "压力释放阀",
+     "model": "YSF9-55/50DKJ",
+     "qty": 1,
+     "unit": "套",
+     "note": "BOM 1.8"
+    },
+    {
+     "k": "thermo",
+     "cat": "油面温控器",
+     "model": "BW-303A",
+     "qty": 2,
+     "unit": "台",
+     "note": "BOM 1.9"
+    },
+    {
+     "k": "wthermo",
+     "cat": "绕组温控器",
+     "model": "绕组温控器（通用）",
+     "qty": 1,
+     "unit": "套",
+     "note": "BOM 1.10"
+    },
+    {
+     "k": "tbox",
+     "cat": "本体端子箱",
+     "model": "变压器端子接线箱（BOM）",
+     "qty": 1,
+     "unit": "套",
+     "note": "BOM 1.11"
+    },
+    {
+     "k": "earth",
+     "cat": "铁心接地引下线及套管",
+     "model": "铁心接地引下线及套管（通用）",
+     "qty": 1,
+     "unit": "套",
+     "note": "BOM 1.12"
+    },
+    {
+     "k": "fanbox",
+     "cat": "风冷控制箱及风机",
+     "model": "风冷控制箱及风机（BOM 成套）",
+     "qty": 1,
+     "unit": "套",
+     "note": "BOM 1.13"
+    },
+    {
+     "k": "gasket",
+     "cat": "密封件",
+     "model": "密封件（BOM）",
+     "qty": 1,
+     "unit": "套",
+     "note": "BOM 1.14"
+    },
+    {
+     "k": "valves",
+     "cat": "阀门",
+     "model": "各种阀门（BOM 成套）",
+     "qty": 1,
+     "unit": "套",
+     "note": "BOM 1.15"
+    },
+    {
+     "k": "nameplate",
+     "cat": "铭牌及标示牌",
+     "model": "铭牌、标示牌和警示牌（BOM）",
+     "qty": 1,
+     "unit": "套",
+     "note": "BOM 1.16"
+    },
+    {
+     "k": "cable",
+     "cat": "连接电缆",
+     "model": "组部件与控制柜连接电缆（BOM）",
+     "qty": 1,
+     "unit": "套",
+     "note": "BOM 1.17"
+    },
+    {
+     "k": "rad",
+     "cat": "散热器",
+     "model": "PC-2400-28片",
+     "qty": "nrad",
+     "unit": "组",
+     "src": "rad",
+     "note": "BOM 1.33：6 组 @0.5 万；型号未给，暂按此型配面积与重量"
+    }
+   ],
+   "anchor": [
+    {
+     "name": "硅钢片 (t)",
+     "truth": 17.95,
+     "source": "BOM 2.1",
+     "key": "m_fe",
+     "fmt": "2"
+    },
+    {
+     "name": "扁铜线 (t)",
+     "truth": 5.04,
+     "source": "BOM 2.2",
+     "key": "m_cu",
+     "fmt": "2"
+    },
+    {
+     "name": "变压器油 (t)",
+     "truth": 10.5,
+     "source": "BOM 2.4",
+     "key": "m_oil",
+     "fmt": "2"
+    },
+    {
+     "name": "钢材 (t)",
+     "truth": 8.69,
+     "source": "BOM 2.5",
+     "key": "m_steel",
+     "fmt": "2"
+    },
+    {
+     "name": "总重 (t)",
+     "truth": 49.9,
+     "source": "BOM 表头（≈）",
+     "key": "W_total_t",
+     "fmt": "2"
+    },
+    {
+     "name": "散热器 (组)",
+     "truth": 6,
+     "source": "BOM 1.33",
+     "key": "nrad",
+     "fmt": "0"
+    }
+   ]
+  },
+  {
+   "tid": "T220",
+   "cls": 220,
+   "core": "5柱",
+   "tap": "tv",
+   "title": "220kV 级 · 三相双绕组 · 5柱铁心 · 独立调压线圈 · 分节油箱",
+   "status": "已按 SFZ10-120000/230 电磁计算单（DWG）标定；无 COST 表，价格与绝缘件/引线/铜排口径待补",
+   "status_note": "锚点机 SFZ10-120000/230：D=840，窗高 1770，M0=1710，旁M0=1105，油箱 7270×2270×2910，ONAN/ONAF，有载调压 ±8×1.25%。橙色项只有单台依据或由 35kV 锚点外推。",
+   "area_mode": "sf",
+   "temp": true,
+   "oil_round": 0,
+   "oil_ceil": false,
+   "params": {
+    "oil_riser": 2450,
+    "oil_body": 682,
+    "oil_misc": 2200,
+    "bush_in_tank": 0,
+    "k_et": 4.4444,
+    "proj": "SFZ10-120000/230",
+    "S": 120000,
+    "UH": 230,
+    "connH": "YN",
+    "UL": 66,
+    "connL": "d",
+    "tap_mode": "有载",
+    "tap_rng": 10,
+    "uk": 14,
+    "cooling": "ONAN/ONAF",
+    "freq": 50,
+    "p0_g": null,
+    "pk_g": null,
+    "Kd": 45.135,
+    "grade": "B30P105",
+    "Bm": 1.7345,
+    "kstack": 0.97,
+    "h_w": 930,
+    "fe_extra": 312,
+    "r_side": 1.0,
+    "k5": 0.97412,
+    "h_y": 15,
+    "c_side": 275,
+    "c_in": 40,
+    "a_LV": 96.5,
+    "duct": 65,
+    "a_HV": 125,
+    "a_TV": 28.5,
+    "gap_ht": 55,
+    "gap_ph": 50,
+    "c_hw": 0.85311,
+    "S_ref": 120000,
+    "w_H": "内屏连续式",
+    "c_H": "纸包扁线",
+    "J_H": 2.51,
+    "kp_H": 1.08109,
+    "w_L": "双螺旋",
+    "c_L": "换位导线",
+    "J_L": 2.75,
+    "kp_L": 1.03467,
+    "w_T": "调压线圈（中性点侧）",
+    "c_T": "纸包扁线",
+    "J_T": 3.6,
+    "kp_T": 1.253,
+    "cu_extra": 105,
+    "tv_in": 0,
+    "L_e1": 335,
+    "L_oltc": 790,
+    "L_e2": 515,
+    "c_W": 610,
+    "c_bot": 105,
+    "c_top": 165,
+    "k_vol": 1.0,
+    "fill_oil": 0.8314,
+    "q_tank": 259.65,
+    "r_up": 0.41304,
+    "shield": 0,
+    "leads_t": 3.72,
+    "bar_t": 3.72,
+    "bushing_w": 1460,
+    "misc_w": 4000,
+    "k_conserv": 0.08,
+    "conserv_factor": 1.4,
+    "conserv_kit": 1.0,
+    "k_joint": 1.1,
+    "k_lead": 0.0101,
+    "k_eddy": 0.0718,
+    "k_stray": 0.022,
+    "k_temp": 1.032,
+    "q_s": 630,
+    "rad_pick": "PC2200-26/520",
+    "loss_max_ratio": 1.154,
+    "k_ins": 0.3259452411994785,
+    "ins_loss_fixed": null,
+    "extra_w": 0
+   },
+   "warn": [
+    "bar_t",
+    "bush_in_tank",
+    "bushing_w",
+    "c_hw",
+    "c_side",
+    "cu_extra",
+    "fill_oil",
+    "h_y",
+    "k5",
+    "k_conserv",
+    "k_eddy",
+    "k_exp_build",
+    "k_exp_clear",
+    "k_exp_leads",
+    "k_ins",
+    "k_joint",
+    "k_lead",
+    "k_stray",
+    "k_temp",
+    "k_vol",
+    "kp_H",
+    "kp_L",
+    "kp_T",
+    "leads_t",
+    "loss_max_ratio",
+    "misc_w",
+    "oil_body",
+    "oil_misc",
+    "oil_riser",
+    "ps",
+    "q_s",
+    "q_tank",
+    "q_tank_exp",
+    "r_side",
+    "r_up"
+   ],
+   "over": {
+    "ps": 1.1202
+   },
+   "comps": [
+    {
+     "k": "oltc",
+     "cat": "有载分接开关",
+     "model": "MIII-500Y-123C-10193W",
+     "qty": "oltc",
+     "unit": "套",
+     "note": "DWG 第 1 页主要附件；价格、重量待补"
+    },
+    {
+     "k": "bHV",
+     "cat": "高压套管",
+     "model": "BRLW-252/630-3",
+     "qty": 3,
+     "unit": "只",
+     "in_tank": false,
+     "note": "DWG：OT669，3 件"
+    },
+    {
+     "k": "bN",
+     "cat": "中性点套管",
+     "model": "BRLW-126/630-3",
+     "qty": "yn",
+     "unit": "只",
+     "in_tank": false,
+     "note": "DWG：高压中性点套管 OT502，1 件"
+    },
+    {
+     "k": "bLV",
+     "cat": "低压套管",
+     "model": "BRLW3-72.5/1600-4",
+     "qty": "lv_bush",
+     "unit": "只",
+     "in_tank": false,
+     "note": "DWG：OT472，3 件"
+    },
+    {
+     "k": "cons",
+     "cat": "储油柜",
+     "model": "φ1200X4000",
+     "qty": 1,
+     "unit": "套",
+     "in_tank": false,
+     "src": "cons",
+     "note": "DWG：Φ1200*4000 马思汉胶囊；成套重 2600"
+    },
+    {
+     "k": "rad",
+     "cat": "散热器",
+     "model": "PC2200-26/520",
+     "qty": "nrad",
+     "unit": "组",
+     "in_tank": false,
+     "src": "rad",
+     "note": "DWG：保定多田，风冷面积 35.8 m²/组，共 16 组"
+    },
+    {
+     "k": "riser",
+     "cat": "升高座",
+     "model": "升高座（成套）",
+     "qty": 1,
+     "unit": "套",
+     "note": "DWG：2000 kg，计入油箱及附件"
+    },
+    {
+     "k": "oilpur",
+     "cat": "净油器",
+     "model": "净油器（成套）",
+     "qty": 1,
+     "unit": "套",
+     "in_tank": false,
+     "note": "DWG：1200 kg"
+    },
+    {
+     "k": "fan",
+     "cat": "风扇",
+     "model": "风扇（待确认型号）",
+     "qty": "fan",
+     "unit": "只",
+     "in_tank": false,
+     "note": "非 ONAN 时每组散热器 2 只；型号、价格待补"
+    },
+    {
+     "k": "fbox",
+     "cat": "风冷控制箱",
+     "model": "风冷控制箱（通用）",
+     "qty": "fbox",
+     "unit": "套",
+     "in_tank": false,
+     "note": "非 ONAN 时 1 套；价格待补"
+    },
+    {
+     "k": "gas",
+     "cat": "气体继电器",
+     "model": "待确认（气体继电器）",
+     "qty": 1,
+     "unit": "只",
+     "in_tank": false,
+     "note": "DWG 未列；型号待补"
+    },
+    {
+     "k": "prv",
+     "cat": "压力释放阀",
+     "model": "待确认（压力释放阀）",
+     "qty": "prv",
+     "unit": "只",
+     "in_tank": false,
+     "note": "DWG 未列；型号待补"
+    },
+    {
+     "k": "thermo",
+     "cat": "油面温控器",
+     "model": "待确认（油面温控器）",
+     "qty": 2,
+     "unit": "套",
+     "in_tank": false,
+     "note": "DWG 未列；型号待补"
+    },
+    {
+     "k": "tbox",
+     "cat": "本体端子箱",
+     "model": "本体端子箱（通用）",
+     "qty": 1,
+     "unit": "套",
+     "in_tank": false,
+     "note": "价格待补"
+    },
+    {
+     "k": "gasket",
+     "cat": "密封件",
+     "model": "待确认（密封件）",
+     "qty": 1,
+     "unit": "套",
+     "in_tank": false,
+     "note": "DWG 未列；型号待补"
+    }
+   ],
+   "anchor": [
+    {
+     "name": "铁心直径 D (mm)",
+     "truth": 840,
+     "source": "DWG 第 1 页",
+     "key": "D",
+     "fmt": "0"
+    },
+    {
+     "name": "心柱净截面 (cm²)",
+     "truth": 5006.75,
+     "source": "DWG 第 1 页 铁心计算",
+     "key": "Ac",
+     "fmt": "2"
+    },
+    {
+     "name": "上轭净截面 (cm²)",
+     "truth": 2689.23,
+     "source": "DWG 第 1 页 铁心计算",
+     "key": "Ay",
+     "fmt": "2"
+    },
+    {
+     "name": "窗高 Hw (mm)",
+     "truth": 1770,
+     "source": "DWG 第 1 页",
+     "key": "Hw",
+     "fmt": "0"
+    },
+    {
+     "name": "铁轭中心距 M0 (mm)",
+     "truth": 1710,
+     "source": "DWG 第 1 页",
+     "key": "M0",
+     "fmt": "0"
+    },
+    {
+     "name": "旁M0 (mm)",
+     "truth": 1105,
+     "source": "DWG 第 3 页 830+217.5+57.5",
+     "key": "M0b",
+     "fmt": "0"
+    },
+    {
+     "name": "低压内半径 (mm)",
+     "truth": 460,
+     "source": "DWG 第 3 页 绝缘半径",
+     "key": "R1",
+     "fmt": "1"
+    },
+    {
+     "name": "低压外半径 (mm)",
+     "truth": 556.5,
+     "source": "DWG 第 3 页 绝缘半径",
+     "key": "R2",
+     "fmt": "1"
+    },
+    {
+     "name": "高压内半径 (mm)",
+     "truth": 621.5,
+     "source": "DWG 第 3 页 绝缘半径",
+     "key": "R3",
+     "fmt": "1"
+    },
+    {
+     "name": "高压外半径 (mm)",
+     "truth": 746.5,
+     "source": "DWG 第 3 页 绝缘半径",
+     "key": "R4",
+     "fmt": "1"
+    },
+    {
+     "name": "调压外半径 (mm)",
+     "truth": 830,
+     "source": "DWG 第 3 页 绝缘半径",
+     "key": "R_out",
+     "fmt": "1"
+    },
+    {
+     "name": "匝电压 et (V/匝)",
+     "truth": 192.9825,
+     "source": "DWG 第 1 页",
+     "key": "et",
+     "fmt": "3"
+    },
+    {
+     "name": "高压匝数",
+     "truth": 688,
+     "source": "DWG 第 2 页",
+     "key": "N_H",
+     "fmt": "0"
+    },
+    {
+     "name": "低压匝数",
+     "truth": 342,
+     "source": "DWG 第 2 页",
+     "key": "N_L",
+     "fmt": "0"
+    },
+    {
+     "name": "调压匝数",
+     "truth": 68,
+     "source": "DWG 第 4 页 756−688",
+     "key": "N_T",
+     "fmt": "0"
+    },
+    {
+     "name": "高压平均匝长 (m)",
+     "truth": 4.298,
+     "source": "DWG 第 2 页",
+     "key": "L_H",
+     "fmt": "3"
+    },
+    {
+     "name": "低压平均匝长 (m)",
+     "truth": 3.193,
+     "source": "DWG 第 2 页",
+     "key": "L_L",
+     "fmt": "3"
+    },
+    {
+     "name": "调压平均匝长 (m)",
+     "truth": 5.119,
+     "source": "DWG 第 3 页",
+     "key": "L_T",
+     "fmt": "2"
+    },
+    {
+     "name": "铁心重 (kg)",
+     "truth": 52354,
+     "source": "DWG 第 1 页 铁心计算合计",
+     "key": "W_core",
+     "fmt": "0"
+    },
+    {
+     "name": "硅钢片 (kg)",
+     "truth": 52666,
+     "source": "DWG 第 1 页 器身重量",
+     "key": "W_fe",
+     "fmt": "0"
+    },
+    {
+     "name": "高压导线重（含纸）(kg)",
+     "truth": 10240,
+     "source": "DWG 3331+6909",
+     "key": "W_H",
+     "fmt": "0"
+    },
+    {
+     "name": "低压导线重（含纸）(kg)",
+     "truth": 6649,
+     "source": "DWG 第 5 页",
+     "key": "W_L",
+     "fmt": "0"
+    },
+    {
+     "name": "调压导线重（含纸）(kg)",
+     "truth": 1084,
+     "source": "DWG 第 5 页 893/1084",
+     "key": "W_T",
+     "fmt": "0"
+    },
+    {
+     "name": "铜导线 (kg)",
+     "truth": 18078,
+     "source": "DWG 第 1 页 器身重量",
+     "key": "W_cu",
+     "fmt": "0"
+    },
+    {
+     "name": "器身重 (kg)",
+     "truth": 81400,
+     "source": "DWG 第 1 页",
+     "key": "W_active",
+     "fmt": "0"
+    },
+    {
+     "name": "油箱长 (mm)",
+     "truth": 7270,
+     "source": "DWG 第 5 页",
+     "key": "tL",
+     "fmt": "0"
+    },
+    {
+     "name": "油箱宽 (mm)",
+     "truth": 2270,
+     "source": "DWG 第 5 页",
+     "key": "tW",
+     "fmt": "0"
+    },
+    {
+     "name": "油箱高 (mm)",
+     "truth": 2910,
+     "source": "DWG 第 5 页",
+     "key": "tH",
+     "fmt": "0"
+    },
+    {
+     "name": "空箱装油 (kg)",
+     "truth": 39916,
+     "source": "DWG 第 5 页 油重量计算",
+     "key": "V_oil",
+     "fmt": "0"
+    },
+    {
+     "name": "器身排油重 (kg)",
+     "truth": 12434,
+     "source": "DWG 第 5 页",
+     "key": "W_disp",
+     "fmt": "0"
+    },
+    {
+     "name": "箱内油重 (kg)",
+     "truth": 27482,
+     "source": "DWG 第 5 页",
+     "key": "oil_tank",
+     "fmt": "0"
+    },
+    {
+     "name": "散热器组数",
+     "truth": 16,
+     "source": "DWG 第 5 页",
+     "key": "nrad",
+     "fmt": "0"
+    },
+    {
+     "name": "冷却装置重 (kg)",
+     "truth": 8240,
+     "source": "DWG 第 5 页",
+     "key": "W_rad",
+     "fmt": "0"
+    },
+    {
+     "name": "储油柜油重 (kg)",
+     "truth": 2586,
+     "source": "DWG 第 5 页",
+     "key": "oil_cons",
+     "fmt": "0"
+    },
+    {
+     "name": "储油柜重 (kg)",
+     "truth": 2600,
+     "source": "DWG 第 5 页",
+     "key": "W_cons",
+     "fmt": "0"
+    },
+    {
+     "name": "总油重 (kg)",
+     "truth": 36700,
+     "source": "DWG 第 5 页",
+     "key": "W_oil",
+     "fmt": "0"
+    },
+    {
+     "name": "上节油箱 (kg)",
+     "truth": 9500,
+     "source": "DWG 第 5 页",
+     "key": "Wtank_up",
+     "fmt": "0"
+    },
+    {
+     "name": "下节油箱 (kg)",
+     "truth": 13500,
+     "source": "DWG 第 5 页",
+     "key": "Wtank_lo",
+     "fmt": "0"
+    },
+    {
+     "name": "油箱及附件重 (kg)",
+     "truth": 29000,
+     "source": "DWG 第 5 页",
+     "key": "W_tankass",
+     "fmt": "0"
+    },
+    {
+     "name": "附件重 (kg)",
+     "truth": 15500,
+     "source": "DWG 第 5 页",
+     "key": "W_comp_all",
+     "fmt": "0"
+    },
+    {
+     "name": "总重 (kg)",
+     "truth": 147100,
+     "source": "DWG 第 5 页",
+     "key": "W_total",
+     "fmt": "0"
+    },
+    {
+     "name": "运输重 (kg)",
+     "truth": 97000,
+     "source": "DWG 第 5 页",
+     "key": "W_transport",
+     "fmt": "0"
+    },
+    {
+     "name": "空载损耗 (W)",
+     "truth": 64500,
+     "source": "DWG 第 5 页",
+     "key": "P0",
+     "fmt": "0"
+    },
+    {
+     "name": "负载损耗 额定分接 (W)",
+     "truth": 312400,
+     "source": "DWG 第 5 页",
+     "key": "Pk",
+     "fmt": "0"
+    },
+    {
+     "name": "阻抗 UX 额定分接 (%)",
+     "truth": 13.8,
+     "source": "DWG 第 4 页",
+     "key": "UX",
+     "fmt": "2"
+    },
+    {
+     "name": "油平均温升 (K)",
+     "truth": 32.5,
+     "source": "DWG 第 5 页",
+     "key": "tau_oil",
+     "fmt": "1"
+    }
+   ]
+  }
+ ]
+}
