@@ -7,8 +7,8 @@
           报价 = 工厂成本 + 员工 + 房租 + 集团 PMO 办公费用 + 保险 + 利息 + 风险系数 + 利润（按点数）
 
 用法：
-    zcode-python -X utf8 -I build_bom_sheet.py [输出.xlsx]     生成 + 重算 + 审计 + 补标记
-    zcode-python -X utf8 -I build_bom_sheet.py --reflag <文件> 只补回 ignoredErrors 标记
+    py -3 -X utf8 -I build_bom_sheet.py [输出.xlsx]     生成 + 重算 + 审计 + 补标记
+    py -3 -X utf8 -I build_bom_sheet.py --reflag <文件> 只补回 ignoredErrors 标记
 """
 import json
 import math
@@ -27,7 +27,7 @@ from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.datavalidation import DataValidation
 from openpyxl.worksheet.properties import PageSetupProperties
 
-XLSX_SKILL_DIR = r"C:\Users\admin\.zcode\cli\plugins\cache\zcode-plugins-official\spreadsheets\0.2.10\skills\xlsx"
+XLSX_SKILL_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "vendor", "zcode-xlsx", "0.2.10", "skills", "xlsx"))   # 固化依赖，来源见 README.md
 XLSX_PY = os.path.join(XLSX_SKILL_DIR, "xlsx.py")
 for _sub in (XLSX_SKILL_DIR, os.path.join(XLSX_SKILL_DIR, "templates")):
     if _sub not in sys.path:

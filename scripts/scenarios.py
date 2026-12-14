@@ -7,7 +7,7 @@ import sys
 
 import openpyxl
 
-XLSX_PY = r"C:\Users\admin\.zcode\cli\plugins\cache\zcode-plugins-official\spreadsheets\0.2.10\skills\xlsx\xlsx.py"
+XLSX_PY = os.path.join(os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "vendor", "zcode-xlsx", "0.2.10", "skills", "xlsx")), "xlsx.py")   # 固化依赖，来源见 README.md
 PY = sys.executable
 SRC = sys.argv[1]
 WORK = sys.argv[2]

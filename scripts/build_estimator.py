@@ -1,12 +1,12 @@
 """
 Build 变压器耗材量快速估算表.xlsx  (pure-formula estimator calibrated to 30074H-10M / SZ20-10000/35).
-Usage: python build_estimator.py <reference.xlsm> <output.xlsx>
+Usage: py -3 -X utf8 build_estimator.py <reference.xlsm> <output.xlsx>
 """
 import math
 import os
 import sys
 
-XLSX_SKILL_DIR = r"C:\Users\admin\.zcode\cli\plugins\cache\zcode-plugins-official\spreadsheets\0.2.10\skills\xlsx"
+XLSX_SKILL_DIR = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "vendor", "zcode-xlsx", "0.2.10", "skills", "xlsx"))   # 固化依赖，来源见 README.md
 for sub in (XLSX_SKILL_DIR, os.path.join(XLSX_SKILL_DIR, "templates")):
     if sub not in sys.path:
         sys.path.insert(0, sub)

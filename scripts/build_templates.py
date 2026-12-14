@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """生成《变压器计算表模板集.xlsx》：三张模板页 + 共用数据页 + 校核记录 + 使用说明。
 
-Usage: zcode-python -X utf8 -I build_templates.py <reference.xlsm> <output.xlsx>
+Usage: py -3 -X utf8 -I build_templates.py <reference.xlsm> <output.xlsx>
   reference.xlsm 是工厂参考件（30074H-10M-改型.xlsm），只读它的四张查表。
 
 生成 → LibreOffice 重算 → 审计 → 回放三台锚点真值；任何一步不过就非零退出。
@@ -16,7 +16,7 @@ sys.dont_write_bytecode = True                # 导入同目录模块时不要�
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-XLSX_SKILL_DIR = r"C:\Users\admin\.zcode\cli\plugins\cache\zcode-plugins-official\spreadsheets\0.2.10\skills\xlsx"
+XLSX_SKILL_DIR = os.path.normpath(os.path.join(HERE, "..", "vendor", "zcode-xlsx", "0.2.10", "skills", "xlsx"))   # 固化依赖，来源见 README.md
 for sub in (XLSX_SKILL_DIR, os.path.join(XLSX_SKILL_DIR, "templates")):
     if sub not in sys.path:
         sys.path.insert(0, sub)
@@ -139,8 +139,8 @@ def write_guide(wb):
          "220kV 的绝缘件 / 引线 / 铜排 / 钢板系数只有 DWG 一台依据（橙色）。110kV 模板拿到计算单后必须重标。")
 
     head("七、维护与回归")
-    line("重新生成：zcode-python -X utf8 -I scripts\\build_templates.py reference\\30074H-10M-改型.xlsm 变压器计算表模板集.xlsx")
-    line("回归检查：zcode-python -X utf8 -I scripts\\check_templates.py 变压器计算表模板集.xlsx reference\\30074H-10M-改型.xlsm"
+    line("重新生成：py -3 -X utf8 -I scripts\\build_templates.py reference\\30074H-10M-改型.xlsm 变压器计算表模板集.xlsx")
+    line("回归检查：py -3 -X utf8 -I scripts\\check_templates.py 变压器计算表模板集.xlsx reference\\30074H-10M-改型.xlsm"
          "　（三张模板锚点回放 + COST 表 2010 年价格回放 + 默认值 / 换容量 / 换部件 / 改组数 / 换冷却方式 / 手动覆盖 / 换调压方式 / 改价格表与组件库，"
          "每个用例 LibreOffice 重算后与纯 Python 逐格比对）")
     line("「校核记录」页是三台锚点机真值 ↔ 模板值的实时链接：模板页保持默认时全部通过；改过蓝格后出现「超差」是正常的。")

@@ -4,7 +4,7 @@
 每个用例：改输入 → LibreOffice 重算 → 模板页所有登记过的格子与 model.evaluate() 逐格比对 → 全簿不得有 # 错误。
 另含：三台锚点真值回放（±2%，整数项精确）、35kV COST 表 2010 年价格回放（±1%）。
 
-用法：zcode-python -X utf8 -I check_templates.py <变压器计算表模板集.xlsx> <reference.xlsm>
+用法：py -3 -X utf8 -I check_templates.py <变压器计算表模板集.xlsx> <reference.xlsm>
 """
 import json
 import os
@@ -18,7 +18,7 @@ import openpyxl
 sys.dont_write_bytecode = True            # 导入同目录模块时不要在 scripts\ 下留 __pycache__
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-XLSX_SKILL_DIR = r"C:\Users\admin\.zcode\cli\plugins\cache\zcode-plugins-official\spreadsheets\0.2.10\skills\xlsx"
+XLSX_SKILL_DIR = os.path.normpath(os.path.join(HERE, "..", "vendor", "zcode-xlsx", "0.2.10", "skills", "xlsx"))   # 固化依赖，来源见 README.md
 sys.path.insert(0, os.path.join(XLSX_SKILL_DIR, "templates"))
 XLSX_PY = os.path.join(XLSX_SKILL_DIR, "xlsx.py")
 

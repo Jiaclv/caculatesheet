@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """《货物清单分析表》回归检查：三种场景改输入 → LibreOffice 重算 → 与 Python 独立计算逐项比对。
 
-用法：zcode-python -X utf8 -I check_bom_sheet.py <货物清单分析表.xlsx> [--dump]
+用法：py -3 -X utf8 -I check_bom_sheet.py <货物清单分析表.xlsx> [--dump]
 """
 import json
 import os
@@ -18,7 +18,7 @@ sys.dont_write_bytecode = True            # 导入同目录模块时不要在 sc
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import build_bom_sheet as b  # noqa: E402
 
-XLSX_PY = r"C:\Users\admin\.zcode\cli\plugins\cache\zcode-plugins-official\spreadsheets\0.2.10\skills\xlsx\xlsx.py"
+XLSX_PY = b.XLSX_PY   # 与生成器共用固化依赖
 SRC = sys.argv[1]
 DUMP = "--dump" in sys.argv
 RATES = [0.03, 0.01, 0.02, 0.01, 0.02, 0.03, 0.10]      # 测试用点数（合计 22%），不是真实口径
